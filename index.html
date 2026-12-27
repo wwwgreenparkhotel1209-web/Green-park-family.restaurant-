@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenpark Family Restaurant — Branch 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #07140d;
+      --bg-panel: #0d2217;
+      --bg-card: #112a1d;
+      --gold: #f0c040;
+      --gold-light: #ffe082;
+      --gold-dark: #c49218;
+      --green-accent: #5bd03a;
+      --text-main: #f7f5eb;
+      --text-muted: #c6d4c9;
+      --danger-bg: #5c1313;
+      --danger-border: #d94a38;
+      --border-gold: rgba(240, 192, 64, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #123322 0%, var(--bg-dark) 55%, #040b07 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(7, 20, 13, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #0b160f; }
+    .btn-green { background: #1f8a4c; color: #ffffff; border-color: rgba(255, 255, 255, 0.15); }
+    .btn-outline { background: transparent; color: var(--gold-light); border-color: var(--border-gold); }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      padding: 36px 16px 28px;
+      border-bottom: 2px solid var(--gold-dark);
+      background: linear-gradient(180deg, rgba(16, 48, 30, 0.8) 0%, rgba(7, 20, 13, 0.95) 100%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #08120c;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.7);
+      line-height: 1.1;
+    }
+
+    .hero .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: #ffffff;
+      letter-spacing: 3px;
+      margin-top: 6px;
+    }
+
+    .hero .tagline { margin-top: 10px; color: var(--gold-light); font-style: italic; font-size: 0.95rem; }
+    .hero-address { margin-top: 8px; color: #e4ede6; font-size: 0.9rem; }
+    .hero-contact { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* Section Card */
+    .menu-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-header {
+      background: linear-gradient(90deg, var(--gold) 0%, #c89516 100%);
+      color: #0b160e;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .section-header span { font-size: 0.8rem; font-weight: 600; opacity: 0.9; }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      padding: 20px;
+      align-items: start;
+    }
+
+    .section-grid.reverse { grid-template-columns: 0.9fr 1.35fr; }
+    .section-grid.full { grid-template-columns: 1fr; }
+
+    /* Menu List */
+    .menu-list { list-style: none; }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(240, 192, 64, 0.25);
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+    .item-name { font-size: 0.98rem; font-weight: 500; color: #ffffff; }
+    .item-prices { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(240, 192, 64, 0.12);
+      border: 1px solid rgba(240, 192, 64, 0.35);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Food Photos */
+    .food-photo {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      display: block;
+    }
+
+    .photo-stack { display: grid; gap: 14px; }
+    .photo-stack .food-photo { height: 195px; }
+
+    .deghcha-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .sweet-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .deghcha-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .deghcha-card img { width: 100%; height: 165px; object-fit: cover; display: block; }
+    .deghcha-card p { padding: 10px 8px; font-size: 0.88rem; font-weight: 600; color: var(--gold-light); }
+
+    /* Highlighted Notes */
+    .note-box {
+      margin: 14px 20px 20px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #fff3e6;
+      font-size: 0.9rem;
+    }
+
+    .note-box strong { color: var(--gold); }
+
+    /* Booking Banner */
+    .booking-banner {
+      background: linear-gradient(135deg, #133622, #091c11);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .booking-banner h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.35rem; margin-bottom: 6px; }
+    .booking-banner p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 16px 90px;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer .highlights { color: var(--gold-light); font-weight: 600; margin-bottom: 8px; }
+
+    /* AI Chatbot */
+    .ai-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 1000;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #08120c; border: none; border-radius: 999px;
+      padding: 12px 18px; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); cursor: pointer;
+    }
+
+    .ai-window {
+      position: fixed; right: 18px; bottom: 76px;
+      width: min(350px, calc(100vw - 32px)); height: 440px;
+      background: #0b1e14; border: 1px solid var(--gold); border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      display: none; flex-direction: column; overflow: hidden; z-index: 1001;
+    }
+
+    .ai-window.open { display: flex; }
+
+    .ai-header {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #08120c; padding: 12px 14px; display: flex;
+      align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.92rem;
+    }
+
+    .ai-close { background: transparent; border: none; font-size: 1.2rem; font-weight: 700; color: #08120c; cursor: pointer; }
+    .ai-messages { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 8px 12px; border-radius: 12px; font-size: 0.84rem; max-width: 88%; line-height: 1.4; }
+    .msg.bot { background: #143322; color: var(--text-main); border: 1px solid rgba(240, 192, 64, 0.25); align-self: flex-start; }
+    .msg.user { background: var(--gold); color: #09130d; font-weight: 500; align-self: flex-end; }
+    .ai-quick { padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid rgba(240, 192, 64, 0.15); background: #08160f; }
+    .quick-btn { background: #143322; color: var(--gold-light); border: 1px solid var(--border-gold); border-radius: 999px; padding: 4px 10px; font-size: 0.72rem; cursor: pointer; }
+    .ai-input-row { display: flex; padding: 8px; gap: 6px; background: #07140d; border-top: 1px solid var(--border-gold); }
+    .ai-input-row input { flex: 1; background: #112a1d; border: 1px solid var(--border-gold); border-radius: 999px; padding: 7px 12px; color: #ffffff; font-size: 0.82rem; outline: none; }
+
+    @media (max-width: 780px) {
+      .section-grid, .section-grid.reverse { grid-template-columns: 1fr; }
+      .deghcha-gallery, .sweet-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <strong>Greenpark — Branch 2</strong>
+      <span>| 📞 +91 96736 76797</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-outline" href="tel:+919673676797">📞 Call</a>
+      <a class="btn btn-green" href="https://wa.me/919673676797?text=Assalamualaikum%2C%20mujhe%20Greenpark%20Branch%202%20se%20order%20ya%20booking%20karni%20hai." target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="hero-badge">Branch 2</div>
+    <h1>GREENPARK</h1>
+    <div class="subtitle">FAMILY RESTAURANT</div>
+    <p class="tagline">Good Food Brings People Together • Good Food Happy Mood</p>
+    <p class="hero-address">📍 Opposite Merit Hotel, Aurangabad Road, Jalna</p>
+    <div class="hero-contact">
+      <a class="btn btn-gold" href="tel:+919673676797">📞 Call Now: +91 96736 76797</a>
+      <a class="btn btn-green" href="https://wa.me/919673676797?text=Assalamualaikum%2C%20mujhe%20Greenpark%20Family%20Restaurant%20Branch%202%20ka%20order%20ya%20booking%20karni%20hai." target="_blank">💬 WhatsApp Order / Booking</a>
+    </div>
+  </header>
+
+  <main class="container" id="menuContainer"></main>
+
+  <!-- Booking Banner -->
+  <div class="container" style="padding-top: 0;">
+    <div class="booking-banner">
+      <h3>Advance Booking & Family Orders</h3>
+      <p>📍 <strong>Opposite Merit Hotel, Aurangabad Road, Jalna</strong><br>
+      Deghcha Biryani aur Chicken Platters ke liye pehle call ya WhatsApp par confirm karein: <strong>+91 96736 76797</strong></p>
+      <div class="hero-contact" style="margin-top: 0;">
+        <a class="btn btn-gold" href="tel:+919673676797">📞 +91 96736 76797</a>
+        <a class="btn btn-green" href="https://wa.me/919673676797?text=Assalamualaikum%2C%20mujhe%20Deghcha%20Biryani%20%2F%20Platter%20book%20karna%20hai." target="_blank">💬 Book on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="highlights">Freshly Prepared • Delicious Taste • Family-Friendly Dining</p>
+    <p>Fresh Ingredients • Great Taste • Family Friendly</p>
+    <p style="margin-top: 8px;">📍 Opposite Merit Hotel, Aurangabad Road, Jalna</p>
+    <p style="margin-top: 4px;">Greenpark Family Restaurant (Branch 2) | Contact: <a href="tel:+919673676797" style="color: var(--gold);">+91 96736 76797</a></p>
+  </footer>
+
+  <!-- AI Food Assistant -->
+  <button class="ai-fab" onclick="toggleAI()">🤖 AI Menu Helper</button>
+  <div class="ai-window" id="aiWindow">
+    <div class="ai-header">
+      <span>🤖 Greenpark AI Assistant</span>
+      <button class="ai-close" onclick="toggleAI()">×</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg bot">
+        Assalamualaikum! 👋 Main Greenpark Branch 2 ka AI Helper hoon. Mujhse <b>Biryani, Deghcha, Mandi, Platters, Address</b> ya <b>Booking</b> ke baare mein poochiye!
+      </div>
+    </div>
+    <div class="ai-quick">
+      <button class="quick-btn" onclick="askQuick('Address')">Address</button>
+      <button class="quick-btn" onclick="askQuick('Best Biryani?')">Best Biryani?</button>
+      <button class="quick-btn" onclick="askQuick('Booking Time')">Booking Time</button>
+      <button class="quick-btn" onclick="askQuick('Contact Number')">Contact Number</button>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" id="aiInput" placeholder="Apna sawaal likhein..." onkeydown="if(event.key==='Enter') sendAI()" />
+      <button class="btn btn-gold" style="padding: 6px 12px;" onclick="sendAI()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80";
+
+    const MENU_DATA = [
+      {
+        id: "biryani",
+        title: "Biryani & Tahari",
+        subtitle: "Freshly Layered & Aromatic",
+        images: ["https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80"],
+        items: [
+          { name: "Biryani", variants: ["Full", "Half"] },
+          { name: "Tahari", variants: ["Full", "Half"] },
+          { name: "Chicken Biryani", variants: ["Full", "Half"] }
+        ]
+      },
+      {
+        id: "deghcha",
+        title: "Special in Deghcha",
+        subtitle: "Pre-order Special",
+        layout: "full",
+        items: [
+          { name: "Chicken Dum Deghcha Biryani", variants: ["Rs"] },
+          { name: "Chicken Tikka Biryani", variants: ["Rs"] },
+          { name: "Chicken Malai Seekh Biryani", variants: ["Rs"] }
+        ],
+        gallery: [
+          { label: "Chicken Dum Deghcha Biryani", img: "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=700&q=80" },
+          { label: "Chicken Tikka Biryani", img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80" },
+          { label: "Chicken Malai Seekh Biryani", img: "https://images.unsplash.com/photo-1642821373181-696a54913e93?auto=format&fit=crop&w=700&q=80" }
+        ],
+        note: "<strong>NOTE:</strong> Deghcha Biryani ke liye kam se kam <strong>1 hours pehle booking kare.</strong> Call/WhatsApp: +91 96736 76797"
+      },
+      {
+        id: "main-course",
+        title: "Main Course",
+        subtitle: "Rich Flavour • Authentic Taste",
+        images: [
+          "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80"
+        ],
+        items: [
+          { name: "Kaliya", variants: ["Rs"] },
+          { name: "Mutton Masala", variants: ["Rs"] },
+          { name: "Sukha", variants: ["Rs"] },
+          { name: "Bhuna Gosh", variants: ["Rs"] },
+          { name: "Manda Gosh", variants: ["Rs"] },
+          { name: "Dum Gosh", variants: ["Rs"] },
+          { name: "Maharaj Gosh", variants: ["Rs"] },
+          { name: "Methi Gosh", variants: ["Rs"] },
+          { name: "Tawa Gosh", variants: ["Rs"] },
+          { name: "Karachi Gosh", variants: ["Rs"] },
+          { name: "Hyderabadi Gosh", variants: ["Rs"] },
+          { name: "Lucknowi Gosh", variants: ["Rs"] },
+          { name: "Kashmiri Gosh", variants: ["Rs"] },
+          { name: "Patiyala Gosh", variants: ["Rs"] },
+          { name: "Greenpark Special", variants: ["Rs"] },
+          { name: "Lapeta Gosh", variants: ["Rs"] }
+        ]
+      },
+      {
+        id: "roti",
+        title: "Roti",
+        subtitle: "Soft & Freshly Baked",
+        reverse: true,
+        images: ["https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=900&q=80"],
+        items: [
+          { name: "Rumali Roti", variants: ["Rs"] },
+          { name: "Naan Roti", variants: ["Rs"] },
+          { name: "Kashmir Roti", variants: ["Rs"] }
+        ]
+      },
+      {
+        id: "chicken-starter",
+        title: "Chicken Starter",
+        subtitle: "Crispy & Spicy",
+        images: ["https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=900&q=80"],
+        items: [
+          { name: "Chicken Crispy", variants: ["Rs"] },
+          { name: "Chicken Lollypop Gravy (6 Pic)", variants: ["Rs"] },
+          { name: "Chicken Lollypop Dry (8 Pic)", variants: ["Rs"] },
+          { name: "Chicken Chilli", variants: ["Rs"] },
+          { name: "Chicken 99", variants: ["Rs"] },
+          { name: "Chicken Kolivada Boneless", variants: ["Rs"] },
+          { name: "Chicken Garlic", variants: ["Rs"] },
+          { name: "Chicken Kantakky (Full)", variants: ["Rs"] },
+          { name: "Chicken Kantakky (Half)", variants: ["Rs"] },
+          { name: "Chicken 65", variants: ["Rs"] },
+          { name: "Chicken Manchurian", variants: ["Rs"] }
+        ]
+      },
+      {
+        id: "roasted-starter",
+        title: "Chicken Roasted Starter",
+        subtitle: "Tandoori & Charcoal Grilled",
+        reverse: true,
+        images: ["https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80"],
+        items: [
+          { name: "Chicken Tikka", variants: ["Rs"] },
+          { name: "Pahadi Tikka", variants: ["Rs"] },
+          { name: "Achari Tikka", variants: ["Rs"] },
+          { name: "Malai Tikka", variants: ["Rs"] },
+          { name: "Tandoori (Full)", variants: ["Rs"] },
+          { name: "Tandoori (Half)", variants: ["Rs"] },
+          { name: "Aslam Butter Chicken (Full)", variants: ["Rs"] },
+          { name: "Aslam Butter Chicken (Half)", variants: ["Rs"] }
+        ]
+      },
+      {
+        id: "platters",
+        title: "Chicken Platters",
+        subtitle: "Perfect for Groups",
+        images: ["https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"],
+        items: [
+          { name: "Chicken Jumbo Platter", variants: ["Rs"] },
+          { name: "Chicken Mini Platter", variants: ["Rs"] },
+          { name: "Chicken Starter Platter", variants: ["Rs"] }
+        ],
+        note: "<strong>Note:</strong> Chicken platter order dene k <strong>20 min bad milenga.</strong>"
+      },
+      {
+        id: "mandi",
+        title: "Mandi Special",
+        subtitle: "Traditional Arabian Feast",
+        reverse: true,
+        images: ["https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80"],
+        items: [
+          { name: "Chicken Mandi Tandoori (Full)", variants: ["Rs"] },
+          { name: "Chicken Mandi Tandoori (Half)", variants: ["Rs"] },
+          { name: "Chicken Alfaham Mandi (Full)", variants: ["Rs"] },
+          { name: "Chicken Alfaham Mandi (Half)", variants: ["Rs"] },
+          { name: "Mutton Ran Mandi (Full)", variants: ["Rs"] },
+          { name: "Mutton Ran Mandi (Half)", variants: ["Rs"] }
+        ]
+      },
+      {
+        id: "sweet",
+        title: "Sweet",
+        subtitle: "Royal Desserts",
+        layout: "full",
+        items: [
+          { name: "Shahi Tukda", variants: ["Rs"] },
+          { name: "Gulab Jamun", variants: ["Rs"] }
+        ],
+        galleryClass: "sweet-gallery",
+        gallery: [
+          { label: "Shahi Tukda", img: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=700&q=80" },
+          { label: "Gulab Jamun", img: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=700&q=80" }
+        ]
+      }
+    ];
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      container.innerHTML = "";
+
+      MENU_DATA.forEach((sec) => {
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "menu-section";
+
+        const gridClass = sec.layout === "full"
+          ? "section-grid full"
+          : sec.reverse
+            ? "section-grid reverse"
+            : "section-grid";
+
+        const listHTML = `
+          <ul class="menu-list">
+            ${sec.items.map((item) => {
+              const pricesHTML = item.variants.map((v) =>
+                `<span class="price-pill">${v === "Rs" ? "₹ --" : v}</span>`
+              ).join("");
+              return `
+                <li class="menu-item">
+                  <span class="item-name">${item.name}</span>
+                  <div class="item-prices">${pricesHTML}</div>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        `;
+
+        let mediaHTML = "";
+        if (sec.images && sec.images.length === 1) {
+          mediaHTML = `<img class="food-photo" src="${sec.images[0]}" alt="${sec.title}" onerror="this.src='${FALLBACK_IMG}'" />`;
+        } else if (sec.images && sec.images.length > 1) {
+          mediaHTML = `<div class="photo-stack">${sec.images.map((src) =>
+            `<img class="food-photo" src="${src}" alt="${sec.title}" onerror="this.src='${FALLBACK_IMG}'" />`
+          ).join("")}</div>`;
+        }
+
+        const galleryClassName = sec.galleryClass || "deghcha-gallery";
+        const galleryHTML = sec.gallery
+          ? `<div class="${galleryClassName}">
+              ${sec.gallery.map((g) => `
+                <div class="deghcha-card">
+                  <img src="${g.img}" alt="${g.label}" onerror="this.src='${FALLBACK_IMG}'" />
+                  <p>${g.label}</p>
+                </div>
+              `).join("")}
+            </div>`
+          : "";
+
+        const contentHTML = sec.reverse
+          ? `${mediaHTML}${listHTML}`
+          : `${listHTML}${mediaHTML}`;
+
+        sectionEl.innerHTML = `
+          <div class="section-header">
+            <h2>${sec.title}</h2>
+            <span>${sec.subtitle || ""}</span>
+          </div>
+          <div class="${gridClass}">
+            ${contentHTML}
+          </div>
+          ${sec.gallery ? `<div style="padding: 0 20px 18px;">${galleryHTML}</div>` : ""}
+          ${sec.note ? `<div class="note-box">${sec.note}</div>` : ""}
+        `;
+
+        container.appendChild(sectionEl);
+      });
+    }
+
+    // AI Assistant
+    function toggleAI() { document.getElementById("aiWindow").classList.toggle("open"); }
+
+    function addMessage(text, sender) {
+      const box = document.getElementById("aiMessages");
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.innerHTML = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askQuick(q) { document.getElementById("aiInput").value = q; sendAI(); }
+
+    function getAIReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes("address") || q.includes("location") || q.includes("kaha") || q.includes("road") || q.includes("map")) {
+        return `📍 <b>Greenpark Family Restaurant (Branch 2)</b><br>Opposite Merit Hotel, Aurangabad Road, Jalna.<br>📞 Contact: <b>+91 96736 76797</b>`;
+      }
+      if (q.includes("contact") || q.includes("number") || q.includes("call") || q.includes("phone") || q.includes("whatsapp")) {
+        return `📞 Hamara contact number hai: <b>+91 96736 76797</b>.<br><a href="tel:+919673676797" style="color:#f0c040;">Call Karein</a> | <a href="https://wa.me/919673676797" target="_blank" style="color:#5bd03a;">WhatsApp Karein</a>`;
+      }
+      if (q.includes("deghcha") || q.includes("booking") || q.includes("time") || q.includes("pehle")) {
+        return `⏳ <b>Deghcha Biryani</b> ke liye kam se kam <b>1 hour pehle</b> booking karein.<br><b>Chicken Platter</b> order dene ke <b>20 min</b> baad milta hai.<br>Book karne ke liye call karein: <b>+91 96736 76797</b>`;
+      }
+      if (q.includes("biryani") || q.includes("tahari")) {
+        return `🍛 Hamare best sellers:<br>• <b>Chicken Dum Deghcha Biryani</b><br>• <b>Chicken Tikka Biryani</b><br>• <b>Chicken Malai Seekh Biryani</b><br>• Regular Chicken Biryani & Tahari (Full/Half)`;
+      }
+      if (q.includes("combo") || q.includes("family") || q.includes("platter") || q.includes("mandi")) {
+        return `👨‍👩‍👧‍👦 Family ya group ke liye best option:<br>• <b>Chicken Jumbo Platter</b> (20 min wait)<br>• <b>Mutton Ran Mandi</b> ya <b>Chicken Alfaham Mandi</b><br>• Sweet mein <b>Shahi Tukda</b> ya <b>Gulab Jamun</b> zaroor try karein!`;
+      }
+      if (q.includes("sweet") || q.includes("dessert") || q.includes("meetha") || q.includes("gulab")) {
+        return `🍮 Sweet mein hamare paas <b>Shahi Tukda</b> aur <b>Gulab Jamun</b> available hain.`;
+      }
+      if (q.includes("roti") || q.includes("naan") || q.includes("gosh") || q.includes("mutton") || q.includes("main")) {
+        return `🥘 Main Course mein <b>Greenpark Special, Lapeta Gosh, Bhuna Gosh, Kaliya, Mutton Masala</b> aur Roti mein <b>Rumali Roti, Naan Roti, Kashmir Roti</b> available hain.`;
+      }
+      return `Shukriya aapke message ke liye! Aap <b>Address, Biryani, Deghcha, Mandi, Starter, Platter, Sweet</b> ya <b>Booking Time</b> ke baare mein pooch sakte hain. Direct order ke liye call/WhatsApp karein: <b>+91 96736 76797</b>`;
+    }
+
+    function sendAI() {
+      const input = document.getElementById("aiInput");
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, "user");
+      input.value = "";
+      setTimeout(() => addMessage(getAIReply(text), "bot"), 250);
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
